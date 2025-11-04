@@ -4,7 +4,7 @@ import cx_Oracle
 app = Flask(__name__)
 
 # --- Oracle Database Connection ---
-dsn = cx_Oracle.makedsn("localhost", 1521, service_name="xe")  # Update host/service if needed
+dsn = cx_Oracle.makedsn("localhost", 1521, service_name="xe")  # Update if needed
 conn = cx_Oracle.connect(user="KANYA_MITTAL", password="your_password", dsn=dsn)
 
 # --- HTML Template ---
@@ -27,12 +27,17 @@ template = """
 </head>
 <body>
   <h1>📚 Library Management System</h1>
+
   <h3>Members List</h3>
   <table>
     <tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Type</th></tr>
     {% for row in members %}
       <tr>
-        <td>{{ row[0] }}</td><td>{{ row[1] }}</td><td>{{ row[2] }}</td><td>{{ row[3] }}</td><td>{{ row[4] }}</td>
+        <td>{{ row[0] }}</td>
+        <td>{{ row[1] }}</td>
+        <td>{{ row[2] }}</td>
+        <td>{{ row[3] }}</td>
+        <td>{{ row[4] }}</td>
       </tr>
     {% endfor %}
   </table>
@@ -54,7 +59,10 @@ template = """
     <tr><th>ID</th><th>Title</th><th>Publisher</th><th>Year</th></tr>
     {% for book in books %}
       <tr>
-        <td>{{ book[0] }}</td><td>{{ book[1] }}</td><td>{{ book[2] }}</td><td>{{ book[3] }}</td>
+        <td>{{ book[0] }}</td>
+        <td>{{ book[1] }}</td>
+        <td>{{ book[2] }}</td>
+        <td>{{ book[3] }}</td>
       </tr>
     {% endfor %}
   </table>
@@ -76,6 +84,7 @@ def index():
     cursor.close()
     return render_template_string(template, members=members, books=books)
 
+
 @app.route('/add_member', methods=['POST'])
 def add_member():
     full_name = request.form['full_name']
@@ -92,6 +101,7 @@ def add_member():
     cursor.close()
 
     return redirect('/')
+
 
 if __name__ == '__main__':
     app.run(debug=True)
